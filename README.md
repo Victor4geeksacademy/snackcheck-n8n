@@ -9,15 +9,17 @@ Send the barcode of a packaged food and get back a short, friendly verdict: a sm
 3. The product is fetched from Open Food Facts. Failed lookups and missing nutrition data each get their own answer.
 4. Sugar, salt and fat are labelled per 100 g, and the concern score counts how many are `high`.
 5. Two readings are made and the worse one wins:
+6. The level picks one of two AI prompts: cautionary for `unhealthy`, encouraging for the rest.
+7. The reply is plain text: headline, key numbers with markers, and the AI paragraph.
+
+How the two readings work:
 
 | Reading | healthy | moderate | unhealthy |
 |---|---|---|---|
 | Number of high nutrients | 0 | 1 | 2 or 3 |
 | Nutri-Score | a, b | c | d, e |
 
-   Without a usable Nutri-Score, the nutrient count decides alone.
-6. The level picks one of two AI prompts: cautionary for `unhealthy`, encouraging for the rest.
-7. The reply is plain text: headline, key numbers with markers, and the AI paragraph.
+Without a usable Nutri-Score, the nutrient count decides alone.
 
 ![Workflow diagram](snackcheck-diagram.svg)
 
